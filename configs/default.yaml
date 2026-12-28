@@ -1,0 +1,37 @@
+# Default HC-GCN hyperparameters matching:
+# El Badaoui et al. (2026), AI 7(8), 276 (DOI: 10.3390/ai7080276)
+# References: Section 4 (Eqs. 3-17), Section 6.1 (Experimental Setting), Table 4 (tab:collapse_metrics).
+
+model:
+  embedding_dim: 64        # Table 4: 64 for Yelp2018 / MovieLens-1M; 128 for Amazon-Book
+  num_layers: 3            # Section 4.1 / Table 1: L = 3 linear propagation layers
+  num_relations: 4         # Table 2: 4 for Yelp2018/MovieLens-1M parity view; 39 for Amazon-Book CKG
+  fusion_mode: learnable   # Section 6.4.2: learnable | topology | ckg | average
+  adj_norm: sym            # Eq. (1)/(4): "sym" (D^-1/2 A D^-1/2) or "rw" (D^-1 A notebook parity)
+
+loss:
+  tau: 0.15                # Section 6.1: InfoNCE & BPR temperature
+  bpr_temperature: 0.15    # Eq. (14): temperature-scaled Softplus BPR (set null for unscaled parity)
+  gamma: 1.5               # Section 4.2 (Eq. 8): semantic anchor temperature attenuation factor
+  alpha_gravity: 0.1       # Section 4.2 & 6.1: degree-attenuated popularity gravity coefficient
+  lambda_cl: 0.01          # Eq. (10): effective weight on (L_cl^u + L_cl^i); notebook uses 0.1 * 0.1
+  lambda_cov: 0.05         # Eq. (15): Huber covariance whitening weight
+  delta: 0.001             # Section 4.3 & 6.1 (Eq. 12-13): Huber threshold (1e-3)
+  warmup_steps: 1500       # Section 4.4 & 6.1 (Eq. 15): sigmoidal warmup T_w steps
+  lambda_reg: 0.0001       # Section 6.1 (Eq. 16-17): 1e-4 (Yelp2018/Amazon-Book), 1e-5 (MovieLens-1M)
+
+training:
+  lr: 0.001                # Section 6.1: Adam learning rate eta = 1e-3
+  batch_size: 2048         # Experiment script: 2048 (Yelp/ML-1M), 4096 (Amazon-Book)
+  epochs: 150              # Experiment script: 150 epochs max with early stopping
+  eval_every: 5            # Evaluate every 5 epochs
+  patience: 5              # Early-stopping patience in evaluation intervals
+  top_k: 20                # Section 6.1: Recall@20 and NDCG@20
+  eval_chunk_size: 4096    # User batch size for memory-bounded top-K evaluation
+  seed: 2026               # Section 6.1: fixed random seed
+  device: auto             # auto | cpu | cuda
+
+data:
+  dataset_dir: null        # Path to directory with train.txt / test.txt (null for --synthetic)
+  k_core: 10               # Section 6.1: 10-core filtering (set 0 for pre-aligned Amazon-Book CKG)
+  has_ckg: false           # True when loading kg_final.txt alongside train.txt/test.txt

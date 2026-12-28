@@ -1,0 +1,69 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the software and the associated article."
+title: "HC-GCN: Relation-Aware Dual-View Graph Contrastive Learning with Huber Covariance Whitening"
+type: software
+authors:
+  - family-names: "El Badaoui"
+    given-names: "Ahmed"
+    orcid: "https://orcid.org/0009-0006-0365-4589"
+    email: "a.elbadaoui@uhp.ac.ma"
+    affiliation: "LAVETE, Faculty of Sciences and Techniques, Hassan First University of Settat, Settat 26000, Morocco"
+  - family-names: "Ezzati"
+    given-names: "Abdellah"
+    orcid: "https://orcid.org/0000-0002-1456-0661"
+    email: "abdellah.ezzati@uhp.ac.ma"
+    affiliation: "LAVETE, Faculty of Sciences and Techniques, Hassan First University of Settat, Settat 26000, Morocco"
+  - family-names: "Ben Alla"
+    given-names: "Said"
+    orcid: "https://orcid.org/0000-0003-1089-9948"
+    email: "said.benalla@uhp.ac.ma"
+    affiliation: "LAVETE, Faculty of Sciences and Techniques, Hassan First University of Settat, Settat 26000, Morocco"
+  - family-names: "Hilali"
+    given-names: "Manal"
+    orcid: "https://orcid.org/0009-0006-5333-0259"
+    email: "m.hilali@uhp.ac.ma"
+    affiliation: "LAVETE, Faculty of Sciences and Techniques, Hassan First University of Settat, Settat 26000, Morocco"
+  - family-names: "Ben Alla"
+    given-names: "Hicham"
+    orcid: "https://orcid.org/0000-0001-9632-9246"
+    email: "h.benalla@uhp.ac.ma"
+    affiliation: "LAVETE, Faculty of Sciences and Techniques, Hassan First University of Settat, Settat 26000, Morocco"
+license: Apache-2.0
+doi: 10.3390/ai7080276
+repository-code: "https://github.com/ahmedexmor/hc-gcn"
+keywords:
+  - "graph collaborative filtering"
+  - "self-supervised learning"
+  - "contrastive learning"
+  - "dimensional collapse"
+  - "semantic collapse"
+  - "huber loss"
+  - "recommender systems"
+preferred-citation:
+  type: article
+  title: "Relation-Aware Dual-View Graph Contrastive Learning with Huber Covariance Whitening"
+  authors:
+    - family-names: "El Badaoui"
+      given-names: "Ahmed"
+      orcid: "https://orcid.org/0009-0006-0365-4589"
+    - family-names: "Ezzati"
+      given-names: "Abdellah"
+      orcid: "https://orcid.org/0000-0002-1456-0661"
+    - family-names: "Ben Alla"
+      given-names: "Said"
+      orcid: "https://orcid.org/0000-0003-1089-9948"
+    - family-names: "Hilali"
+      given-names: "Manal"
+      orcid: "https://orcid.org/0009-0006-5333-0259"
+    - family-names: "Ben Alla"
+      given-names: "Hicham"
+      orcid: "https://orcid.org/0000-0001-9632-9246"
+  journal: "AI"
+  publisher:
+    name: "MDPI"
+  volume: 7
+  issue: 8
+  pages: "276"
+  year: 2026
+  date-published: "2026-07-23"
+  doi: 10.3390/ai7080276

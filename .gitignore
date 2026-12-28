@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Datasets and model artifacts
+data/*
+!data/README.md
+checkpoints/
+outputs/
+*.pt
+*.pth
+*.zip
+
+# Notebooks and OS metadata
+.ipynb_checkpoints/
+.DS_Store

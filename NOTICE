@@ -1,0 +1,20 @@
+HC-GCN: Relation-Aware Dual-View Graph Contrastive Learning with Huber Covariance Whitening
+Copyright 2026 Ahmed El Badaoui and co-authors
+
+This product includes software developed at:
+LAVETE Laboratory, Faculty of Sciences and Techniques (FST Settat)
+Hassan First University of Settat, Settat 26000, Morocco
+
+Authors:
+- Ahmed El Badaoui (ORCID: 0009-0006-0365-4589)
+- Abdellah Ezzati (ORCID: 0000-0002-1456-0661)
+- Said Ben Alla (ORCID: 0000-0003-1089-9948)
+- Manal Hilali (ORCID: 0009-0006-5333-0259)
+- Hicham Ben Alla (ORCID: 0000-0001-9632-9246)
+
+Reference Publication:
+El Badaoui, A., Ezzati, A., Ben Alla, S., Hilali, M., & Ben Alla, H. (2026).
+Relation-Aware Dual-View Graph Contrastive Learning with Huber Covariance Whitening.
+AI, 7(8), 276. https://doi.org/10.3390/ai7080276
+
+Licensed under the Apache License, Version 2.0. See LICENSE for full terms.

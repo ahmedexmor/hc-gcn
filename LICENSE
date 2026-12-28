@@ -124,8 +124,8 @@
       may provide additional or different license terms and conditions
       for use, reproduction, or distribution of Your modifications, or
       for any such Derivative Works as a whole, provided Your use,
-      reproduction, and distribution of the Work otherwise complies with
-      the conditions stated in this License.
+      reproduction, and distribution of the Work otherwise complies
+      with the conditions stated in this License.
 
    5. Submission of Contributions. Unless You explicitly state otherwise,
       any Contribution intentionally submitted for inclusion in the Work
@@ -178,15 +178,14 @@
    APPENDIX: How to apply the Apache License to your work.
 
       To apply the Apache License to your work, attach the following
-      boilerplate notice, with the fields enclosed by brackets "[]"
-      replaced with your own identifying information. (Don't include
-      the brackets!)  The text should be enclosed in the appropriate
-      comment syntax for the file format. We also recommend that a
-      file or class name and description of purpose be included on the
-      same "printed page" as the copyright notice for easier
-      identification within third-party archives.
+      comment block, replacing the fields enclosed by brackets "[]"
+      with your own identifying information. (Don't include the brackets!)
+      The text should be enclosed in the appropriate comment block in
+      the file or format appropriate for the file. We also recommend that
+      the file or format enclosed in the appropriate comment block in
+      the file or format appropriate for the file.
 
-   Copyright [yyyy] [name of copyright owner]
+   Copyright 2026 Ahmed El Badaoui and co-authors
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
