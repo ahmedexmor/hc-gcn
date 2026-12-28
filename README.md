@@ -21,10 +21,10 @@ Self-supervised graph collaborative filtering models suffer from two geometric f
 HC-GCN addresses both pathologies with three coupled components:
 
 1. **Dual-View Gated Propagation** (Eqs. 3–7): Parallel linear propagation over the topological
-   user–item graph ($\mathbf{H}_{\text{topo}}^{(l)} = \tilde{\mathbf{A}}\,\mathbf{H}_{\text{bip}}^{(l-1)}$)
-   and the Collaborative Knowledge Graph view ($\mathbf{H}_{\text{rel}}^{(l)} = \tilde{\mathbf{A}}_{\text{ckg}}\,\mathbf{H}_{\text{full}}^{(l-1)}$),
-   fused per layer by a learned sigmoid gate $\boldsymbol{\alpha}^{(l)} = \sigma([\mathbf{H}_{\text{topo}}^{(l)} \| \mathbf{H}_{\text{rel}}^{(l)}]\mathbf{W}_g)$,
-   $\ell_2$-normalized, and mean-pooled across layers $l = 0, \dots, L$.
+   user–item graph ($`\mathbf{H}_{\text{topo}}^{(l)} = \tilde{\mathbf{A}}\,\mathbf{H}_{\text{bip}}^{(l-1)}`$)
+   and the Collaborative Knowledge Graph view ($`\mathbf{H}_{\text{rel}}^{(l)} = \tilde{\mathbf{A}}_{\text{ckg}}\,\mathbf{H}_{\text{full}}^{(l-1)}`$),
+   fused per layer by a learned sigmoid gate $`\boldsymbol{\alpha}^{(l)} = \sigma([\mathbf{H}_{\text{topo}}^{(l)} \| \mathbf{H}_{\text{rel}}^{(l)}]\mathbf{W}_g)`$,
+   $`\ell_2`$-normalized, and mean-pooled across layers $`l = 0, \dots, L`$.
 2. **Degree-Attenuated Dual-View Contrastive Loss** (Eqs. 8–10): Symmetric InfoNCE between final
    user/item representations with a detached 2-hop semantic anchor logit attenuated by
    temperature factor $\gamma = 1.5$ and popularity gravity penalty $\alpha_{\text{grav}} \log(d + 1)$.
@@ -36,9 +36,9 @@ HC-GCN addresses both pathologies with three coupled components:
    preserve genuine community covariance. The term is gated by a sigmoidal warmup schedule
    $w(t) = (1 + \exp(-10(t/T_w - 0.5)))^{-1}$ with $T_w = 1500$ steps.
 
-The total objective combines Temperature-Scaled Softplus BPR ($\mathcal{L}_{\text{BPR}}$, Eq. 14),
-contrastive loss ($\mathcal{L}_{\text{cl}}$, Eq. 10), warmed-up Huber covariance whitening
-($\mathcal{L}_{\text{reg-cov}}$, Eq. 15), and $L^2$ embedding decay ($\lambda_{\text{reg}}\mathcal{L}_{\text{reg}}$, Eq. 16).
+The total objective combines Temperature-Scaled Softplus BPR ($`\mathcal{L}_{\text{BPR}}`$, Eq. 14),
+contrastive loss ($`\mathcal{L}_{\text{cl}}`$, Eq. 10), warmed-up Huber covariance whitening
+($`\mathcal{L}_{\text{reg-cov}}`$, Eq. 15), and $`L^2`$ embedding decay ($`\lambda_{\text{reg}}\mathcal{L}_{\text{reg}}`$, Eq. 16).
 
 ## Scope of This Repository
 
