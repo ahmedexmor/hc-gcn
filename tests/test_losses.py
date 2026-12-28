@@ -92,7 +92,15 @@ class TestContrastiveAndBPRLosses(unittest.TestCase):
 
         # With positive gravity penalty on high-degree items, semantic anchor logits shift cleanly
         lu_high, _ = degree_attenuated_infonce(
-            u.detach(), p.detach(), u2, i2, deg_high, deg_high, tau=0.15, gamma=1.5, alpha_gravity=0.1
+            u.detach(),
+            p.detach(),
+            u2,
+            i2,
+            deg_high,
+            deg_high,
+            tau=0.15,
+            gamma=1.5,
+            alpha_gravity=0.1,
         )
         self.assertTrue(torch.isfinite(lu_high))
 

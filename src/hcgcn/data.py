@@ -60,10 +60,20 @@ class BipartiteDataset:
                 )
             h, r, t = self.ckg_edges
             src = np.concatenate(
-                [self.train_u, self.train_i + self.num_users, h + self.num_users, t + self.num_users]
+                [
+                    self.train_u,
+                    self.train_i + self.num_users,
+                    h + self.num_users,
+                    t + self.num_users,
+                ]
             )
             dst = np.concatenate(
-                [self.train_i + self.num_users, self.train_u, t + self.num_users, h + self.num_users]
+                [
+                    self.train_i + self.num_users,
+                    self.train_u,
+                    t + self.num_users,
+                    h + self.num_users,
+                ]
             )
             num_total = self.num_users + self.num_entities
             adj_ckg = build_row_normalized_ckg_adjacency(src, dst, num_total, device=dev)
@@ -242,7 +252,9 @@ def make_synthetic_dataset(
         chosen = rng.choice(in_cluster, size=n_in, replace=False).tolist()
         remaining = [i for i in range(num_items) if i not in chosen]
         if len(chosen) < n_pick and remaining:
-            extra = rng.choice(remaining, size=min(n_pick - len(chosen), len(remaining)), replace=False)
+            extra = rng.choice(
+                remaining, size=min(n_pick - len(chosen), len(remaining)), replace=False
+            )
             chosen.extend(extra.tolist())
         rng.shuffle(chosen)
         split = max(len(chosen) * 4 // 5, 1)

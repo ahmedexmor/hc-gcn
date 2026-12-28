@@ -24,7 +24,11 @@ class TestModelAndTraining(unittest.TestCase):
             num_users=24, num_items=18, num_extra_entities=0, num_relations=4, seed=42
         )
         adj = build_bipartite_adjacency(
-            ds_parity.train_u, ds_parity.train_i, ds_parity.num_users, ds_parity.num_items, norm="sym"
+            ds_parity.train_u,
+            ds_parity.train_i,
+            ds_parity.num_users,
+            ds_parity.num_items,
+            norm="sym",
         )
         ckg_parity = ds_parity.build_ckg_dict(device="cpu", seed=42)
         model_parity = HCGCN(
@@ -40,7 +44,9 @@ class TestModelAndTraining(unittest.TestCase):
         users = torch.tensor([0, 1, 2, 3], dtype=torch.long)
         pos = torch.tensor([0, 2, 4, 6], dtype=torch.long)
         neg = torch.tensor([1, 3, 5, 7], dtype=torch.long)
-        loss, parts = model_parity.compute_loss(users, pos, neg, adj, reg_lambda=1e-4, ckg_dict=ckg_parity)
+        loss, parts = model_parity.compute_loss(
+            users, pos, neg, adj, reg_lambda=1e-4, ckg_dict=ckg_parity
+        )
         self.assertTrue(torch.isfinite(loss))
         self.assertGreater(parts["cov"], 0.0)
         loss.backward()
@@ -63,7 +69,9 @@ class TestModelAndTraining(unittest.TestCase):
             num_relations=ds_ckg.num_relations,
             warmup_steps=0,
         )
-        loss_ckg, _ = model_ckg.compute_loss(users, pos, neg, adj_ckg, reg_lambda=1e-4, ckg_dict=ckg_dict)
+        loss_ckg, _ = model_ckg.compute_loss(
+            users, pos, neg, adj_ckg, reg_lambda=1e-4, ckg_dict=ckg_dict
+        )
         self.assertTrue(torch.isfinite(loss_ckg))
         loss_ckg.backward()
         self.assertIsNotNone(model_ckg.entity_emb.weight.grad)
@@ -104,7 +112,15 @@ class TestModelAndTraining(unittest.TestCase):
         buf = io.StringIO()
         with redirect_stdout(buf):
             code = cli_main(
-                ["--config", "configs/default.yaml", "--synthetic", "--epochs", "2", "--device", "cpu"]
+                [
+                    "--config",
+                    "configs/default.yaml",
+                    "--synthetic",
+                    "--epochs",
+                    "2",
+                    "--device",
+                    "cpu",
+                ]
             )
         self.assertEqual(code, 0)
         out = buf.getvalue()
